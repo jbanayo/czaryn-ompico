@@ -11,6 +11,7 @@ export const site = {
   links: {
     email: 'czarynompico@gmail.com',
     linkedin: 'https://www.linkedin.com/in/czaryn-ompico/',
+    orcid: 'https://orcid.org/0009-0008-4263-477X',
     phone: '+81 80-8091-1066',
   },
   nav: [
@@ -23,7 +24,7 @@ export const site = {
 export const highlights = [
   { metric: '1 wk → 5 min', label: 'DELMIA 600-point spot-welding & interference check automation' },
   { metric: '6 Tools', label: 'Production CATIA / DELMIA Excel VBA Design DX suite' },
-  { metric: '8 Papers', label: 'International robotics conferences & peer-reviewed journals' },
+  { metric: '9 Papers', label: 'International robotics conferences & peer-reviewed journals (incl. Sensors 2026)' },
   { metric: '4 IP Filings', label: 'Intellectual property disclosures for rehabilitation robotics' },
 ];
 
@@ -154,6 +155,12 @@ export const education = [
 ];
 
 export const publications = [
+  {
+    year: '2026',
+    title: 'Development of a Robot-Assisted TMS Localization System Using Dual Capacitive Sensors for Coil Tilt Detection',
+    venue: 'Sensors (MDPI) · First Author (C. D. S. Ompico, J. N. Banayo, Y. Mashio, M. Odagaki, Y. Kikuchi, A. C. Sy, H. Kurosaki)',
+    doi: '10.3390/s26020693',
+  },
   {
     year: '2025',
     title: 'Robotic Rehabilitation Devices in the Philippines: A Review of Recent Advancements',

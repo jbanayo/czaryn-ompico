@@ -23,7 +23,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <p class="hero-lead">{site.description}</p>
       <div class="hero-actions">
         <a href={withBase('/projects')} class="btn btn-primary">Explore Projects</a>
-        <a href={withBase('/research')} class="btn btn-secondary">Publications (8)</a>
+        <a href={withBase('/research')} class="btn btn-secondary">Publications (9)</a>
+        <a href={site.links.orcid} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          ORCID ↗
+        </a>
         <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
           LinkedIn ↗
         </a>
