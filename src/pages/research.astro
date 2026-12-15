@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publications } from '../data/site';
+---
+
+<BaseLayout title="Research & Publications">
+  <section style="padding-top:52px;">
+    <div class="container">
+      <div class="section-band-full">Research Publications & Conference Entries ({publications.length})</div>
+      <p style="margin:0 0 24px; color:var(--ink-muted); max-width:740px;">
+        Peer-reviewed journal articles and international conference papers covering humanoid imitation learning,
+        rehabilitation robotics, muscle torque estimation, and safety trial guidelines. Also co-author of 4 IP
+        disclosures on assistive rehabilitation robotics.
+      </p>
+      <div class="pub-list">
+        {
+          publications.map((pub) => (
+            <div class="pub-item">
+              <div class="pub-year">{pub.year}</div>
+              <div style="flex:1;">
+                <div class="pub-title">{pub.title}</div>
+                <div class="pub-meta">{pub.venue}</div>
+                {pub.doi && (
+                  <a
+                    class="pub-doi"
+                    href={`https://doi.org/${pub.doi}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    DOI: {pub.doi} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

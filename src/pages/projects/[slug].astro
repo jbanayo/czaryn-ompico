@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.subtitle}>
+  <section style="padding-top:44px;">
+    <div class="container">
+      <a href={withBase('/projects')} style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--accent);">
+        ← Back to Projects
+      </a>
+
+      <div style="margin:20px 0 28px;">
+        <div class="kicker">{project.data.category} · {project.data.period}</div>
+        <h1 style="font-family:'Montserrat',sans-serif; font-size:clamp(1.6rem,3.5vw,2.3rem); margin:6px 0 10px; color:var(--charcoal-deep);">
+          {project.data.title}
+        </h1>
+        <p style="margin:0 0 16px; color:var(--ink-muted); max-width:760px;">
+          {project.data.subtitle}
+        </p>
+        <div class="tags">
+          {project.data.stack.map((t) => (
+            <span class="tag">{t}</span>
+          ))}
+        </div>
+      </div>
+
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

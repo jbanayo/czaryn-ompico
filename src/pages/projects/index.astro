@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Projects">
+  <section style="padding-top:52px;">
+    <div class="container">
+      <div class="section-band-full">Engineering Projects & Case Studies</div>
+      <p style="margin:0 0 28px; color:var(--ink-muted); max-width:740px;">
+        Selected work spanning automotive CAD/DELMIA engineering automation, multimodal robotic sensing,
+        rehabilitation hardware integration, and humanoid motion imitation.
+      </p>
+      <div class="grid-2">
+        {
+          projects.map((project) => (
+            <a href={withBase(`/projects/${project.id}`)} class="card card-link">
+              <div class="kicker">
+                {project.data.category} · {project.data.period}
+              </div>
+              <h3>{project.data.title}</h3>
+              <p>{project.data.subtitle}</p>
+              <p style="margin-top:12px; font-size:0.84rem; font-weight:600; color:var(--charcoal);">
+                Impact: {project.data.impact}
+              </p>
+              <div class="tags">
+                {project.data.stack.map((t) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
