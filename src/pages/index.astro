@@ -1,36 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 import {
   site,
   highlights,
-  pillars,
-  skillGroups,
   experience,
+  vbaTools,
   education,
+  skillBars,
+  additionalTools,
+  languages,
+  peerReviewedPublications,
+  oralPresentations,
   withBase,
 } from '../data/site';
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout>
   <section class="hero">
     <div class="container">
-      <div class="hero-kicker">{site.role} · {site.location}</div>
-      <h1>{site.name}</h1>
-      <p class="hero-ja">{site.nameJa}</p>
-      <p class="hero-lead">{site.description}</p>
-      <div class="hero-actions">
-        <a href={withBase('/projects')} class="btn btn-primary">Explore Projects</a>
-        <a href={withBase('/research')} class="btn btn-secondary">Publications (9)</a>
-        <a href={site.links.orcid} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          ORCID ↗
-        </a>
-        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          LinkedIn ↗
-        </a>
-        <a href={`mailto:${site.links.email}`} class="btn btn-secondary">Email</a>
+      <div class="hero-top">
+        <div class="hero-text">
+          <div class="hero-kicker">{site.subtitle} · {site.location}</div>
+          <h1>{site.name}</h1>
+          <p class="hero-ja">{site.nameJa}</p>
+          <p class="hero-lead">{site.description}</p>
+          <div class="hero-actions">
+            <a href={withBase('/research')} class="btn btn-primary">
+              Research ({peerReviewedPublications.length + oralPresentations.length})
+            </a>
+            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              LinkedIn ↗
+            </a>
+            <a href={site.links.orcid} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              ORCID ↗
+            </a>
+            <a href={`mailto:${site.links.email}`} class="btn btn-secondary">Email</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src={withBase('/images/czaryn-photo.png')} alt={site.name} />
+        </div>
       </div>
 
       <div class="metrics-grid">
@@ -40,45 +49,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <div class="metric-value">{h.metric}</div>
               <div class="metric-label">{h.label}</div>
             </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="section-band-full">Core Engineering Focus</div>
-      <div class="grid-2">
-        {
-          pillars.map((p) => (
-            <div class="card">
-              <div class="kicker">{p.kicker}</div>
-              <h3>{p.title}</h3>
-              <p>{p.detail}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="section-band-full">Featured Case Studies</div>
-      <div class="grid-2">
-        {
-          projects.map((project) => (
-            <a href={withBase(`/projects/${project.id}`)} class="card card-link">
-              <div class="kicker">{project.data.category} · {project.data.period}</div>
-              <h3>{project.data.title}</h3>
-              <p>{project.data.subtitle}</p>
-              <div class="tags">
-                {project.data.stack.slice(0, 4).map((t) => (
-                  <span class="tag">{t}</span>
-                ))}
-              </div>
-            </a>
           ))
         }
       </div>
@@ -105,6 +75,32 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                   <li>{b}</li>
                 ))}
               </ul>
+
+              {job.showVbaTable && (
+                <div class="vba-wrap">
+                  <div class="vba-heading">Delivered CATIA / DELMIA Automation Tools (6)</div>
+                  <table class="vba-table">
+                    <thead>
+                      <tr>
+                        <th>Tool</th>
+                        <th>Platform</th>
+                        <th>Engineering Scope</th>
+                        <th>Impact</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {vbaTools.map((t) => (
+                        <tr>
+                          <td style="font-weight:600; color:var(--plum-deep); white-space:nowrap;">{t.name}</td>
+                          <td style="white-space:nowrap; color:var(--ink-muted);">{t.software}</td>
+                          <td>{t.detail}</td>
+                          <td><span class="impact-pill">{t.impact}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           ))
         }
@@ -126,7 +122,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <div class="timeline-org">
                 {edu.institution} · {edu.location}
               </div>
-              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">{edu.detail}</p>
+              {edu.details.map((d) => (
+                <p style="margin:4px 0 0; font-size:0.9rem; color:var(--ink);">{d}</p>
+              ))}
             </div>
           ))
         }
@@ -136,20 +134,50 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   <section>
     <div class="container">
-      <div class="section-band-full">Technical Skills & Languages</div>
-      <div class="grid-2">
-        {
-          skillGroups.map((group) => (
-            <div class="card">
-              <div class="kicker">{group.category}</div>
-              <div class="tags" style="margin-top:8px;">
-                {group.items.map((item) => (
-                  <span class="tag">{item}</span>
-                ))}
+      <div class="section-band-full">Technical Skills</div>
+      <div class="card">
+        <div class="skills-grid">
+          {
+            skillBars.map((s) => (
+              <div class="skill-row">
+                <div class="skill-top">
+                  <span>{s.name}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style={`width:${s.level}%`} />
+                </div>
               </div>
-            </div>
-          ))
-        }
+            ))
+          }
+        </div>
+        <div class="tags">
+          {additionalTools.map((tool) => (
+            <span class="tag">{tool}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-band-full">Languages</div>
+      <div class="card">
+        <div class="lang-grid">
+          {
+            languages.map((l) => (
+              <div class="skill-row">
+                <div class="skill-top">
+                  <span>{l.name}</span>
+                  <span class="skill-note">{l.note}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style={`width:${l.level}%`} />
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
